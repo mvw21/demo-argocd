@@ -22,14 +22,14 @@ spec:
       containers:
         - name: demo-argocd
           # To release a new version: build + `kind load` the new tag, change it here, push, Sync.
-          image: demo-argocd:v1
+          image: demo-argocd:v2
           imagePullPolicy: IfNotPresent   # use the image loaded into kind, don't pull from a registry
           ports:
             - name: http
               containerPort: 8080
           env:
             - name: APP_VERSION
-              value: "v1"
+              value: "v2"
           resources:
             requests:
               cpu: 100m
