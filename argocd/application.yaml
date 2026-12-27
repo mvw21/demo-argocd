@@ -1,0 +1,24 @@
+# Tells Argo CD: "keep the cluster in sync with the k8s/ folder of this repo".
+# Apply once with:  kubectl apply -n argocd -f argocd/application.yaml
+# (Alternative to clicking "+ New App" in the UI. Kept outside k8s/ so Argo CD doesn't manage itself.)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-argocd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mvw21/demo-argocd.git
+    targetRevision: master
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true   # create the "demo" namespace on first sync
+    # Manual sync to start with. Uncomment later to experiment with auto-sync + self-heal:
+    # automated:
+    #   prune: true      # delete resources that were removed from Git
+    #   selfHeal: true   # undo manual kubectl changes
